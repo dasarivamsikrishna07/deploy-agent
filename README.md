@@ -1,35 +1,35 @@
 # deploy-agent
 
-This is an [eve](https://eve.dev) agent bootstrapped with [`eve init`](https://eve.dev/docs/reference/cli#eve-init).
+A starter AI agent built on [eve](https://eve.dev) and Next.js, deployed on Vercel.
 
-## Getting started
+**Live:** https://deploy-agent-beige.vercel.app
 
-First, run the development server:
+## What's here
+
+| Path | Purpose |
+|---|---|
+| `agent/agent.ts` | Agent definition and model selection |
+| `agent/instructions.md` | The agent's identity, tone and response rules |
+| `agent/channels/` | Channels the agent can be reached on |
+| `app/`, `components/` | Next.js chat UI |
+
+The agent is a starting point: identity and model are configured, and tools, connections and skills get added under `agent/` as the project grows.
+
+## Run locally
 
 ```bash
+pnpm install
 eve dev
 ```
 
-The development TUI opens an interactive session where you can send messages to your agent.
+`eve dev` opens an interactive session for talking to the agent; changes under `agent/` reload live.
 
-Start by editing `agent/instructions.md` to define the agent's identity, purpose, tone, and response guidelines. Configure its model and runtime behavior in `agent/agent.ts`.
-
-Add capabilities under `agent/`, including tools, connections, channels, skills, subagents, and schedules. eve reloads your changes as you work.
-
-## Learn more
-
-To learn more about eve, explore these resources:
-
-- [eve documentation](https://eve.dev/docs) — learn about eve's features and authoring APIs.
-- [Build an Agent tutorial](https://eve.dev/docs/tutorial/first-agent) — build and deploy an agent step by step.
-- [eve on GitHub](https://github.com/vercel/eve) — view the source and contribute.
-
-## Deploy on Vercel
-
-Deploy your agent to [Vercel](https://vercel.com) from the project root:
+## Deploy
 
 ```bash
-eve deploy
+pnpm deploy   # runs `eve deploy` to Vercel
 ```
 
-`eve deploy` links a Vercel project if needed and deploys the agent to production. See the [eve deployment documentation](https://eve.dev/docs/guides/deployment/vercel) for authentication, environment variables, and deployment options.
+## Stack
+
+TypeScript · Next.js · eve · Vercel
