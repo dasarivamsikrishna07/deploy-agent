@@ -2,7 +2,7 @@
 
 A public AI agent that answers recruiters' and engineers' questions about [Vamsi Krishna Dasari](https://dasarivamsikrishna07.github.io/): his experience, projects and skills.
 
-**Live:** https://deploy-agent-vamsi-a545.vercel.app
+**Live:** https://deploy-agent-chi.vercel.app
 
 Built with [eve](https://eve.dev) and Next.js, deployed on Vercel, running on Google Gemini Flash-Lite.
 
