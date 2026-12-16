@@ -49,9 +49,26 @@ function takeToken(id: string, now: number): boolean {
   return true;
 }
 
+// Only requests that send a message (create a session or continue one) can start model work.
+// Cancel, reset and other control routes are not counted.
+const MESSAGE_ROUTE = /\/eve\/v1\/session(?:\/[^/]+)?\/?$/;
+
+// eve can run the auth walk more than once for the same request; count each request once.
+const counted = new WeakSet<Request>();
+const decided = new WeakMap<Request, boolean>();
+
+function allowRequest(request: Request, id: string): boolean {
+  if (request.method !== "POST" || !MESSAGE_ROUTE.test(new URL(request.url).pathname)) return true;
+  if (counted.has(request)) return decided.get(request) ?? true;
+  const ok = takeToken(id, Date.now());
+  counted.add(request);
+  decided.set(request, ok);
+  return ok;
+}
+
 const publicVisitor: AuthFn<Request> = async (request) => {
   const id = await visitorId(clientIp(request));
-  if (request.method === "POST" && !takeToken(id, Date.now())) {
+  if (!allowRequest(request, id)) {
     throw new ForbiddenError({
       code: "rate_limited",
       message:
