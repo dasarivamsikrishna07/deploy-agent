@@ -1,8 +1,7 @@
 "use client";
 
-import type { UserContent } from "ai";
 import { useEveAgent } from "eve/react";
-import { AlertCircleIcon, BrainIcon, PlusIcon, SquareIcon } from "lucide-react";
+import { AlertCircleIcon, ArrowUpRightIcon, BrainIcon, PlusIcon, SquareIcon } from "lucide-react";
 import { useState } from "react";
 import {
   Conversation,
@@ -24,7 +23,16 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { AgentMessage } from "./agent-message";
 
-const AGENT_NAME = "deploy-agent";
+const AGENT_NAME = "Ask Vamsi";
+const PORTFOLIO_URL = "https://dasarivamsikrishna07.github.io/";
+const MAX_MESSAGE_CHARS = 600;
+
+const SUGGESTIONS = [
+  "What does Vamsi work on right now?",
+  "Tell me about RAGOps Lab",
+  "What's his experience with RAG and evaluation?",
+  "How can I contact him?",
+] as const;
 
 export function AgentChat({
   sessionId,
@@ -80,41 +88,26 @@ export function AgentChat({
     });
   };
 
-  const handleSubmit = async (message: PromptInputMessage) => {
-    const text = message.text.trim();
-    if ((text.length === 0 && message.files.length === 0) || isResuming) return;
+  // Text only: this is a public agent, so file attachments are ignored and messages are capped.
+  const sendText = async (raw: string) => {
+    const text = raw.trim().slice(0, MAX_MESSAGE_CHARS);
+    if (text.length === 0 || isResuming) return;
 
     setHasInputText(false);
     setCancellationError(undefined);
     const options = isBusy ? { turnPolicy: "steer" as const } : undefined;
-
-    if (message.files.length === 0) {
-      await agent.send(text, options);
-      return;
-    }
-
-    const parts: UserContent = [];
-    if (text.length > 0) {
-      parts.push({ text, type: "text" });
-    }
-    for (const file of message.files) {
-      parts.push({
-        data: file.url,
-        filename: file.filename,
-        mediaType: file.mediaType,
-        type: "file",
-      });
-    }
-
-    await agent.send(parts, options);
+    await agent.send(text, options);
   };
+
+  const handleSubmit = (message: PromptInputMessage) => sendText(message.text);
 
   const composer = (
     <PromptInput onSubmit={handleSubmit}>
       <PromptInputTextarea
         disabled={isResuming}
+        maxLength={MAX_MESSAGE_CHARS}
         onChange={(event) => setHasInputText(event.currentTarget.value.trim().length > 0)}
-        placeholder="Send a message…"
+        placeholder="Ask about Vamsi's work, projects or skills…"
       />
       <ComposerAction
         hasInputText={hasInputText}
@@ -126,7 +119,7 @@ export function AgentChat({
   );
 
   return (
-    <main className="flex h-dvh flex-col overflow-hidden bg-background text-foreground">
+    <main className="flex h-dvh flex-col overflow-hidden text-foreground">
       {showConversationLayout ? (
         <ChatHeader canStartNewChat={activeSessionId !== undefined} />
       ) : null}
@@ -178,11 +171,37 @@ export function AgentChat({
         )}
       >
         {showConversationLayout ? null : (
-          <div className="flex flex-col items-center gap-3 text-center">
-            <h1 className="font-medium text-5xl tracking-tighter">{AGENT_NAME}</h1>
+          <div className="flex flex-col items-center gap-4 text-center">
+            <p className="font-mono text-[11px] text-primary uppercase tracking-[0.22em]">
+              AI agent · Vamsi Krishna Dasari
+            </p>
+            <h1 className="font-display text-6xl leading-none tracking-tight sm:text-7xl">
+              Ask <em className="text-primary">Vamsi</em>
+            </h1>
+            <p className="max-w-md text-muted-foreground text-sm leading-6">
+              Ask about his experience, projects and skills. I answer from his public resume and
+              GitHub, and I'll say so when I don't know.
+            </p>
           </div>
         )}
         <div className="w-full">{composer}</div>
+        {showConversationLayout ? null : (
+          <>
+            <div className="flex flex-wrap justify-center gap-2">
+              {SUGGESTIONS.map((suggestion) => (
+                <button
+                  className="rounded-full border border-border bg-card/60 px-3.5 py-1.5 text-muted-foreground text-xs transition-colors hover:border-primary/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  key={suggestion}
+                  onClick={() => void sendText(suggestion)}
+                  type="button"
+                >
+                  {suggestion}
+                </button>
+              ))}
+            </div>
+            <PortfolioNote />
+          </>
+        )}
       </div>
     </main>
   );
@@ -241,7 +260,16 @@ function ChatHeader({ canStartNewChat }: { readonly canStartNewChat: boolean }) 
   return (
     <header className="pointer-events-none fixed top-0 right-0 left-0 z-20 h-14">
       <div className="relative mx-auto flex h-full w-full max-w-3xl items-center justify-center bg-background px-24">
-        <span className="truncate text-muted-foreground text-sm">{AGENT_NAME}</span>
+        <a
+          className="pointer-events-auto fixed top-4 left-6 hidden items-center gap-1 text-muted-foreground text-sm transition-colors hover:text-primary sm:inline-flex"
+          href={PORTFOLIO_URL}
+        >
+          Portfolio
+          <ArrowUpRightIcon className="size-3.5" />
+        </a>
+        <span className="truncate font-display text-foreground text-lg">
+          Ask <em className="text-primary">Vamsi</em>
+        </span>
         {canStartNewChat ? (
           <Button
             aria-label="Start a new chat"
@@ -257,6 +285,17 @@ function ChatHeader({ canStartNewChat }: { readonly canStartNewChat: boolean }) 
         ) : null}
       </div>
     </header>
+  );
+}
+
+function PortfolioNote() {
+  return (
+    <p className="text-center text-muted-foreground/70 text-xs leading-5">
+      An AI agent: answers can be wrong. Built with eve and Next.js on Vercel ·{" "}
+      <a className="underline-offset-4 hover:text-primary hover:underline" href={PORTFOLIO_URL}>
+        Back to the portfolio
+      </a>
+    </p>
   );
 }
 

@@ -1,5 +1,5 @@
-import { AuthenticatedAgentChat } from "./_components/authenticated-agent-chat";
+import { AgentChat } from "./_components/agent-chat";
 
 export default function Page() {
-  return <AuthenticatedAgentChat />;
+  return <AgentChat />;
 }

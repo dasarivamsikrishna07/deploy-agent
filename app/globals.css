@@ -28,54 +28,42 @@
   --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
 }
 
+/* Matches the portfolio: deep-space background, warm greys, one amber accent. */
 :root {
-  color-scheme: light;
-  /* Soft neutral page with white elevated surfaces so cards/composer pop. */
-  --background: oklch(0.971 0 0);
-  --foreground: oklch(0.16 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.16 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.16 0 0);
-  --primary: oklch(0.19 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.94 0 0);
-  --secondary-foreground: oklch(0.19 0 0);
-  --muted: oklch(0.94 0 0);
-  --muted-foreground: oklch(0.6 0 0);
-  --accent: oklch(0.94 0 0);
-  --accent-foreground: oklch(0.19 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.916 0 0);
-  --input: oklch(0.916 0 0);
-  --ring: oklch(0.708 0 0);
-  --radius: 0.625rem;
+  color-scheme: dark;
+  --background: #07080d;
+  --foreground: #efe9df;
+  --card: #11131b;
+  --card-foreground: #efe9df;
+  --popover: #11131b;
+  --popover-foreground: #efe9df;
+  --primary: #ffb454;
+  --primary-foreground: #1a1208;
+  --secondary: #1a1d27;
+  --secondary-foreground: #efe9df;
+  --muted: #1a1d27;
+  --muted-foreground: #a7a298;
+  --accent: #1d2030;
+  --accent-foreground: #efe9df;
+  --destructive: #ff7a6b;
+  --border: rgb(239 233 223 / 10%);
+  --input: rgb(239 233 223 / 14%);
+  --ring: rgb(255 180 84 / 55%);
+  --radius: 0.9rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-  }
+body {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgb(255 180 84 / 7%), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgb(120 110 255 / 8%), transparent 60%),
+    var(--background);
+  background-attachment: fixed;
 }
 
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+}
 * {
   border-color: var(--border);
 }
@@ -89,7 +77,6 @@ html {
 body {
   min-height: 100%;
   margin: 0;
-  background: var(--background);
   font-family: var(--font-sans);
 }
 
