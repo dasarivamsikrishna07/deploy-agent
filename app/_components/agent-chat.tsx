@@ -31,6 +31,7 @@ const SUGGESTIONS = [
   "What does Vamsi work on right now?",
   "Tell me about RAGOps Lab",
   "What's his experience with RAG and evaluation?",
+  "What creative projects has he made?",
   "How can I contact him?",
 ] as const;
 
@@ -119,7 +120,21 @@ export function AgentChat({
   );
 
   return (
-    <main className="flex h-dvh flex-col overflow-hidden text-foreground">
+    <main
+      className={cn(
+        "flex h-dvh flex-col text-foreground",
+        showConversationLayout ? "overflow-hidden" : "overflow-y-auto",
+      )}
+    >
+      {showConversationLayout ? null : (
+        <a
+          className="fixed top-4 left-6 z-20 inline-flex items-center gap-1 text-muted-foreground text-sm transition-colors hover:text-primary"
+          href={PORTFOLIO_URL}
+        >
+          Portfolio
+          <ArrowUpRightIcon className="size-3.5" />
+        </a>
+      )}
       {showConversationLayout ? (
         <ChatHeader canStartNewChat={activeSessionId !== undefined} />
       ) : null}
@@ -164,23 +179,28 @@ export function AgentChat({
 
       <div
         className={cn(
+          showConversationLayout
+            ? "fixed inset-x-0 bottom-0 z-20 bg-gradient-to-t from-background via-background/95 to-transparent pt-6 pb-6"
+            : "contents",
+        )}
+      >
+      <div
+        className={cn(
           "mx-auto w-full px-4 sm:px-6",
           showConversationLayout
-            ? "fixed bottom-0 left-1/2 z-20 max-w-3xl -translate-x-1/2 bg-gradient-to-t from-background via-background to-transparent pt-4 pb-6"
-            : "flex max-w-xl flex-1 flex-col items-center justify-center gap-8 pb-[10vh]",
+            ? "max-w-3xl"
+            : "flex max-w-xl flex-1 flex-col items-center justify-center gap-8 pt-16 pb-[10vh]",
         )}
       >
         {showConversationLayout ? null : (
           <div className="flex flex-col items-center gap-4 text-center">
-            <p className="font-mono text-[11px] text-primary uppercase tracking-[0.22em]">
-              AI agent · Vamsi Krishna Dasari
-            </p>
             <h1 className="font-display text-6xl leading-none tracking-tight sm:text-7xl">
               Ask <em className="text-primary">Vamsi</em>
             </h1>
             <p className="max-w-md text-muted-foreground text-sm leading-6">
-              Ask about his experience, projects and skills. I answer from his public resume and
-              GitHub, and I'll say so when I don't know.
+              An AI agent for Vamsi Krishna Dasari’s portfolio. Ask about his experience, projects
+              and skills. I answer from his public resume and GitHub, and I’ll say so when I don’t
+              know.
             </p>
           </div>
         )}
@@ -190,7 +210,7 @@ export function AgentChat({
             <div className="flex flex-wrap justify-center gap-2">
               {SUGGESTIONS.map((suggestion) => (
                 <button
-                  className="rounded-full border border-border bg-card/60 px-3.5 py-1.5 text-muted-foreground text-xs transition-colors hover:border-primary/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="rounded-full border border-border bg-card/70 px-3.5 py-1.5 text-muted-foreground text-xs transition-colors hover:border-primary/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   key={suggestion}
                   onClick={() => void sendText(suggestion)}
                   type="button"
@@ -202,6 +222,7 @@ export function AgentChat({
             <PortfolioNote />
           </>
         )}
+      </div>
       </div>
     </main>
   );
@@ -259,7 +280,7 @@ function ErrorMessage({ message }: { readonly message: string }) {
 function ChatHeader({ canStartNewChat }: { readonly canStartNewChat: boolean }) {
   return (
     <header className="pointer-events-none fixed top-0 right-0 left-0 z-20 h-14">
-      <div className="relative mx-auto flex h-full w-full max-w-3xl items-center justify-center bg-background px-24">
+      <div className="relative mx-auto flex h-full w-full items-center justify-center border-border border-b bg-background/85 px-24">
         <a
           className="pointer-events-auto fixed top-4 left-6 hidden items-center gap-1 text-muted-foreground text-sm transition-colors hover:text-primary sm:inline-flex"
           href={PORTFOLIO_URL}

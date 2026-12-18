@@ -82,6 +82,18 @@ export const PROJECTS: readonly Project[] = [
     links: { repo: `${GH}/age-gender-prediction` },
   },
   {
+    slug: "oil-painting-studio",
+    name: "Oil Painting Studio",
+    oneLiner: "Drop in any photo and watch it painted in oil, stroke by stroke, in the browser.",
+    details: [
+      "Repaints a photo the way a painter works: a loose block-in first, then smaller strokes, then the last highlights.",
+      "Faces get a portrait treatment, using MediaPipe face landmarks.",
+      "Runs entirely in the browser, so the photo never leaves the visitor's device.",
+    ],
+    stack: ["JavaScript", "Canvas", "MediaPipe", "Python"],
+    links: { live: `${PAGES}/python_portrait/`, repo: `${GH}/python_portrait` },
+  },
+  {
     slug: "creative-lab",
     name: "Creative Lab",
     oneLiner: "Generative art and games, live on GitHub Pages.",

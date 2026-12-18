@@ -24,40 +24,49 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
 }
 
-/* Matches the portfolio: deep-space background, warm greys, one amber accent. */
+/* Matches the portfolio: a snowy valley at blue hour. Night-blue surfaces, cool ink,
+   one alpenglow accent, the same mountain scene behind everything. */
 :root {
   color-scheme: dark;
-  --background: #07080d;
-  --foreground: #efe9df;
-  --card: #11131b;
-  --card-foreground: #efe9df;
-  --popover: #11131b;
-  --popover-foreground: #efe9df;
-  --primary: #ffb454;
-  --primary-foreground: #1a1208;
-  --secondary: #1a1d27;
-  --secondary-foreground: #efe9df;
-  --muted: #1a1d27;
-  --muted-foreground: #a7a298;
-  --accent: #1d2030;
-  --accent-foreground: #efe9df;
-  --destructive: #ff7a6b;
-  --border: rgb(239 233 223 / 10%);
-  --input: rgb(239 233 223 / 14%);
-  --ring: rgb(255 180 84 / 55%);
-  --radius: 0.9rem;
+  --background: #0a1120;
+  --foreground: #eef2f7;
+  --card: #0e1729;
+  --card-foreground: #eef2f7;
+  --popover: #0e1729;
+  --popover-foreground: #eef2f7;
+  --primary: #f4bba3;
+  --primary-foreground: #26130c;
+  --secondary: #16213a;
+  --secondary-foreground: #eef2f7;
+  --muted: #16213a;
+  --muted-foreground: #aeb9c9;
+  --accent: #1a2742;
+  --accent-foreground: #eef2f7;
+  --destructive: #ff8f80;
+  --border: rgb(238 242 247 / 12%);
+  --input: rgb(238 242 247 / 16%);
+  --ring: rgb(244 187 163 / 55%);
+  --radius: 0.875rem;
 }
 
 body {
+  background: #1d2846;
+}
+
+/* the portfolio's mountain scene, held still and shaded so text stays readable */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
-    radial-gradient(1200px 600px at 80% -10%, rgb(255 180 84 / 7%), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgb(120 110 255 / 8%), transparent 60%),
-    var(--background);
-  background-attachment: fixed;
+    linear-gradient(180deg, rgb(10 17 32 / 0.55) 0%, rgb(10 17 32 / 0.72) 45%, rgb(10 17 32 / 0.94) 100%),
+    url("/mountains.jpg") center 60% / cover no-repeat;
 }
 
 .font-display {
@@ -77,7 +86,7 @@ html {
 body {
   min-height: 100%;
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 button,
